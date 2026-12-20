@@ -58,7 +58,7 @@ p strong{color:var(--ink)}
     <p>Cette page ne sert plus. On compte maintenant dans <strong>l'appli Wayowayo, onglet Inventaire</strong> : même liste, mêmes boutons moins et plus.</p>
     <p>En haut de l'écran, vérifie que tu es bien sur <strong>Gambetta</strong> avant de compter.</p>
     <a class="btn" href="https://wayowayo.mizen.one/inventory">Ouvrir l'inventaire</a>
-    <p class="small">Première fois ? Tape ton e-mail, touche « Recevoir mon code », puis tape le code reçu par e-mail. <a href="https://lewayowayo.github.io/guide-equipe/">Le mode d'emploi</a></p>
+    <p class="small">Première fois ? Tape ton e-mail, touche «&nbsp;Recevoir mon code&nbsp;», puis tape le code reçu par e-mail. <a href="https://lewayowayo.github.io/guide-equipe/">Le mode d'emploi</a></p>
     <p class="small">Ça ne marche pas ? Dis-le à Clément ou Etienne, on regarde.</p>
   </div>
 </main>
@@ -71,7 +71,7 @@ async function flush() {
   if (flushing || navigator.onLine === false) return;
   let history = [];
   try { history = JSON.parse(localStorage.getItem('history') || '[]') || []; } catch (e) { return; }
-  const pend = history.filter(h => h && !h.sent && h.values);
+  const pend = Array.isArray(history) ? history.filter(h => h && !h.sent && String(h.id || '').startsWith('inv') && h.values && h.catalog) : [];
   if (!pend.length) return;
   flushing = true;
   let sent = 0;
